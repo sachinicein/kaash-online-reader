@@ -141,7 +141,7 @@ body.reader-mode .font-controls button{font:13px/1.5 sans-serif;border:1px solid
 .font-controls{display:flex;gap:6px}
 body.reader-mode .font-controls button{padding:8px 10px}
 body.reader-mode .chapter-page,
-body.reader-mode .endnote{position:fixed;z-index:2;top:76px;bottom:82px;left:50%;transform:translateX(-50%);width:min(calc(100vw - 40px),740px);height:auto;min-height:0;max-height:none;box-sizing:border-box;margin:0;padding:12px 12px 18px;border:0;background:transparent;overflow-x:auto;overflow-y:hidden;column-width:var(--reader-column-width,700px);column-gap:38px;column-fill:auto;scroll-behavior:smooth;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+body.reader-mode .endnote{position:fixed;z-index:2;top:76px;bottom:82px;left:50%;transform:translateX(-50%);width:min(calc(100vw - 40px),740px);height:auto;min-height:0;max-height:none;box-sizing:border-box;margin:0;padding:12px 12px 18px;border:0;background:transparent;overflow-x:hidden;overflow-y:hidden;touch-action:pan-y;column-width:var(--reader-column-width,700px);column-gap:38px;column-fill:auto;scroll-behavior:smooth;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 body.reader-mode .chapter-page::-webkit-scrollbar,
 body.reader-mode .endnote::-webkit-scrollbar{display:none}
 body.reader-mode .chapter-page[hidden],body.reader-mode .part-divider[hidden],body.reader-mode .endnote[hidden]{display:none!important}
