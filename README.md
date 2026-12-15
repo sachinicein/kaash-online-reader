@@ -1,1 +1,11 @@
-# kaash-online-reader
+# काश… — Online Reader
+
+A browser-based reading edition of Sachin Kumar Gupta's Hindi book *काश…*.
+
+The site is deployed with GitHub Pages via the workflow in `.github/workflows/pages.yml`.
+
+- Entry point: `index.html`
+- Reading: online, responsive layout
+- Contributions: voluntary UPI QR section at the end of the reader
+
+This public repository contains the website source. Online presentation does not prevent screenshots or copying of text.
