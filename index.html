@@ -220,7 +220,7 @@ body.contents-open{overflow:hidden}
   </div>
 </section>
 <header><div class="eyebrow">एक किताब · कुछ पुरानी यादें</div><h1>काश…</h1><div class="subtitle">उन बातों की विरासत,<br/>जो कभी लिखी नहीं गई</div><div class="author">सचिन कुमार गुप्ता</div></header><div class="layout"><nav class="nav"><strong>विषय-सूची</strong><a href="#part-1">भाग १ · जब दुनिया छोटी थी</a><a href="#part-2">भाग २ · जिन्होंने हमें बनाया</a><a href="#part-3">भाग ३ · जिन रास्तों पर हम चले</a><a href="#part-4">भाग ४ · जब ज़िंदगी ने पढ़ाया</a><a href="#part-5">भाग ५ · जो अब समझ आता है</a><a href="#part-6">भाग ६ · विरासत</a></nav><main><div class="toolbar" id="readerToolbar">
-  <button class="contents-open" id="contentsOpen" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="contentsOverlay" onclick="openContents(); return false;">☷ विषय-सूची</button>
+  <button class="contents-open" id="contentsOpen" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="contentsOverlay" >☷ विषय-सूची</button>
   <div class="reader-progress-info">
     <div class="reader-progress-labels"><span aria-live="polite" class="chapter-status" id="chapterStatus">भाग १</span><span class="page-count" id="pageCount">1 / 56</span></div>
     <div class="progress-track" role="progressbar" aria-label="पढ़ने की प्रगति" aria-valuemin="0" aria-valuemax="56" aria-valuenow="1" id="progressTrack"><span id="progressFill"></span></div>
@@ -481,6 +481,10 @@ function openContents() {
   document.getElementById('contentsClose')?.focus();
 }
 window.openContents = openContents;
+document.getElementById('contentsOpen')?.addEventListener('click', event => {
+  event.preventDefault();
+  openContents();
+});
 document.getElementById('contentsClose')?.addEventListener('click', closeContents);
 document.getElementById('contentsBackdrop')?.addEventListener('click', closeContents);
 document.getElementById('prevChapterBottom')?.addEventListener('click', previousPage);
@@ -546,174 +550,5 @@ if (initialHash) {
   }) || null;
   if (targetNode) startReader(targetNode, 0);
 }
-</script>h.min(readingPages.length-1,index));
-  const page=readingPages[activePageIndex];
-  readingPages.forEach((item,i)=>{
-    item.classList.toggle('active',i===activePageIndex);
-    item.hidden=i!==activePageIndex;
-  });
-  document.querySelectorAll('.part').forEach(part=>{
-    part.classList.toggle('active-part',part.contains(page));
-  });
-  const previous=activePageIndex===0;
-  const next=activePageIndex===readingPages.length-1;
-  const prevButton=document.getElementById('prevChapterBottom');
-  const nextButton=document.getElementById('nextChapterBottom');
-  if(prevButton) prevButton.disabled=previous;
-  if(nextButton) nextButton.disabled=next;
-
-  const status=document.getElementById('chapterStatus');
-  const pageCount=document.getElementById('pageCount');
-  const progressFill=document.getElementById('progressFill');
-  const progressTrack=document.getElementById('progressTrack');
-  const chapterIndex=chapters.indexOf(page);
-  if(status){
-    if(page.classList.contains('part-divider')){
-      const partNumber=Number(page.dataset.partIndex)+1;
-      const title=page.querySelector('h1')?.textContent||'';
-      status.textContent=`भाग ${partNumber} · ${title}`;
-    }else{
-      const label=page.querySelector('.chapter-part-label');
-      const heading=page.querySelector('h2');
-      status.textContent=heading?.textContent||label?.textContent||'पढ़ना जारी रखें';
-    }
-  }
-  if(pageCount) pageCount.textContent=`${activePageIndex+1} / ${readingPages.length}`;
-  if(progressFill) progressFill.style.width=`${((activePageIndex+1)/readingPages.length)*100}%`;
-  if(progressTrack) progressTrack.setAttribute('aria-valuenow',String(activePageIndex+1));
-  document.querySelectorAll('.contents-list [data-page-index]').forEach(button=>{
-    const current=Number(button.dataset.pageIndex)===activePageIndex;
-    if(current) button.setAttribute('aria-current','page');
-    else button.removeAttribute('aria-current');
-  });
-
-  const endnote=document.querySelector('.endnote');
-  if(endnote) endnote.classList.toggle('visible',page.classList.contains('chapter-page') && chapterIndex===chapters.length-1);
-  if(updateHash && page.classList.contains('chapter-page')){
-    const heading=page.querySelector('h2');
-    if(heading && heading.id) history.replaceState(null,'','#'+heading.id);
-  }else if(updateHash && page.classList.contains('part-divider')){
-    history.replaceState(null,'','#part-'+(Number(page.dataset.partIndex)+1));
-  }
-  if(scroll){
-    document.querySelector('.layout')?.scrollIntoView({behavior:'smooth',block:'start'});
-  }
-}
-function previousChapter(){showPage(activePageIndex-1);}
-function nextChapter(){showPage(activePageIndex+1);}
-document.getElementById('prevChapter')?.addEventListener('click',previousChapter);
-document.getElementById('nextChapter')?.addEventListener('click',nextChapter);
-document.getElementById('prevChapterBottom')?.addEventListener('click',previousChapter);
-document.getElementById('nextChapterBottom')?.addEventListener('click',nextChapter);
-document.querySelectorAll('.nav a[href^="#part-"]').forEach(link=>{
-  link.addEventListener('click',event=>{
-    event.preventDefault();
-    const partNumber=Number(link.getAttribute('href').replace('#part-',''))-1;
-    const divider=partDividers.find(item=>Number(item.dataset.partIndex)===partNumber);
-    const pageIndex=divider?readingPages.indexOf(divider):-1;
-    if(pageIndex>=0) showPage(pageIndex);
-  });
-});
-document.querySelectorAll('[data-start-part]').forEach(button=>{
-  button.addEventListener('click',()=>{
-    showPage(activePageIndex+1);
-  });
-});
-document.querySelector('.cover-continue')?.addEventListener('click',event=>{
-  event.preventDefault();
-  document.getElementById('preface-page')?.scrollIntoView({behavior:'smooth',block:'start'});
-});
-document.getElementById('preface-continue')?.addEventListener('click',()=>{
-  document.getElementById('preface-page')?.classList.add('dismissed');
-  document.body.classList.add('reader-mode');
-  showPage(0,false,false);
-  document.querySelector('.layout')?.scrollIntoView({behavior:'smooth',block:'start'});
-});
-// Build a simple Kindle-like contents panel from the existing book pages.
-const contentsOverlay=document.getElementById('contentsOverlay');
-const contentsList=document.getElementById('contentsList');
-function closeContents(){
-  contentsOverlay.hidden=true;
-  document.body.classList.remove('contents-open');
-  document.getElementById('contentsOpen')?.focus();
-}
-function openContents(){
-  contentsOverlay.hidden=false;
-  document.body.classList.add('contents-open');
-  document.getElementById('contentsClose')?.focus();
-}
-let currentContentsSection=null;
-readingPages.forEach((page,index)=>{
-  if(page.classList.contains('part-divider')){
-    currentContentsSection=document.createElement('div');
-    currentContentsSection.className='contents-section';
-    const partButton=document.createElement('button');
-    partButton.type='button';
-    partButton.className='contents-part';
-    partButton.dataset.pageIndex=String(index);
-    partButton.textContent=page.querySelector('h1')?.textContent||`भाग ${Number(page.dataset.partIndex)+1}`;
-    partButton.addEventListener('click',()=>{closeContents();showPage(index);});
-    currentContentsSection.appendChild(partButton);
-    contentsList.appendChild(currentContentsSection);
-  }else{
-    if(!currentContentsSection){
-      currentContentsSection=document.createElement('div');
-      currentContentsSection.className='contents-section';
-      contentsList.appendChild(currentContentsSection);
-    }
-    const chapterButton=document.createElement('button');
-    chapterButton.type='button';
-    chapterButton.className='contents-chapter';
-    chapterButton.dataset.pageIndex=String(index);
-    chapterButton.textContent=page.querySelector('h2')?.textContent||`अध्याय ${Number(page.dataset.chapterIndex)+1}`;
-    chapterButton.addEventListener('click',()=>{closeContents();showPage(index);});
-    currentContentsSection.appendChild(chapterButton);
-  }
-});
-document.getElementById('contentsOpen')?.addEventListener('click',openContents);
-document.getElementById('contentsClose')?.addEventListener('click',closeContents);
-document.getElementById('contentsBackdrop')?.addEventListener('click',closeContents);
-document.addEventListener('keydown',event=>{
-  if(event.key==='Escape' && !contentsOverlay.hidden){closeContents();return;}
-  if(!contentsOverlay.hidden) return;
-  const tag=document.activeElement?.tagName;
-  if(['INPUT','TEXTAREA','SELECT'].includes(tag)) return;
-  if(event.key==='ArrowRight' || event.key==='PageDown'){event.preventDefault();nextChapter();}
-  if(event.key==='ArrowLeft' || event.key==='PageUp'){event.preventDefault();previousChapter();}
-});
-let touchStart=null;
-document.querySelector('.layout')?.addEventListener('touchstart',event=>{
-  const t=event.changedTouches[0];
-  touchStart={x:t.clientX,y:t.clientY};
-},{passive:true});
-document.querySelector('.layout')?.addEventListener('touchend',event=>{
-  if(!touchStart || !contentsOverlay.hidden){touchStart=null;return;}
-  const t=event.changedTouches[0];
-  const dx=t.clientX-touchStart.x;
-  const dy=t.clientY-touchStart.y;
-  touchStart=null;
-  if(Math.abs(dx)>75 && Math.abs(dx)>Math.abs(dy)*1.25){
-    if(dx<0) nextChapter();
-    else previousChapter();
-  }
-},{passive:true});
-const initialHash=decodeURIComponent(location.hash.slice(1));
-let initialIndex=-1;
-if(initialHash){
-  initialIndex=readingPages.findIndex(page=>{
-    if(!page.classList.contains('chapter-page')) return false;
-    const heading=page.querySelector('h2');
-    return heading && heading.id===initialHash;
-  });
-  if(initialIndex<0 && /^part-[1-6]$/.test(initialHash)){
-    const n=Number(initialHash.replace('part-',''))-1;
-    const divider=partDividers.find(item=>Number(item.dataset.partIndex)===n);
-    initialIndex=divider?readingPages.indexOf(divider):-1;
-  }
-}
-if(initialIndex>=0){
-  document.getElementById('preface-page')?.classList.add('dismissed');
-  document.body.classList.add('reader-mode');
-}
-showPage(initialIndex>=0?initialIndex:0,false,false);
-</script></body></html>
+</script>
+</body></html>
