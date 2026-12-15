@@ -115,6 +115,8 @@ body.contents-open{overflow:hidden}
 }
 
 /* True Kindle-style, screen-by-screen reading mode */
+body:not(.reader-mode) #readerToolbar{display:none!important}
+
 html.reader-mode,body.reader-mode{height:100%;overflow:hidden;overscroll-behavior:none}
 body.reader-mode{position:fixed;inset:0;width:100%;height:100svh}
 body.reader-mode>.cover-page,
