@@ -220,14 +220,14 @@ body.contents-open{overflow:hidden}
   </div>
 </section>
 <header><div class="eyebrow">एक किताब · कुछ पुरानी यादें</div><h1>काश…</h1><div class="subtitle">उन बातों की विरासत,<br/>जो कभी लिखी नहीं गई</div><div class="author">सचिन कुमार गुप्ता</div></header><div class="layout"><nav class="nav"><strong>विषय-सूची</strong><a href="#part-1">भाग १ · जब दुनिया छोटी थी</a><a href="#part-2">भाग २ · जिन्होंने हमें बनाया</a><a href="#part-3">भाग ३ · जिन रास्तों पर हम चले</a><a href="#part-4">भाग ४ · जब ज़िंदगी ने पढ़ाया</a><a href="#part-5">भाग ५ · जो अब समझ आता है</a><a href="#part-6">भाग ६ · विरासत</a></nav><main><div class="toolbar" id="readerToolbar">
-  <button class="contents-open" id="contentsOpen" type="button" aria-haspopup="dialog" aria-controls="contentsOverlay">☷ विषय-सूची</button>
+  <button class="contents-open" id="contentsOpen" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="contentsOverlay" onclick="openContents(); return false;">☷ विषय-सूची</button>
   <div class="reader-progress-info">
     <div class="reader-progress-labels"><span aria-live="polite" class="chapter-status" id="chapterStatus">भाग १</span><span class="page-count" id="pageCount">1 / 56</span></div>
     <div class="progress-track" role="progressbar" aria-label="पढ़ने की प्रगति" aria-valuemin="0" aria-valuemax="56" aria-valuenow="1" id="progressTrack"><span id="progressFill"></span></div>
   </div>
   <div class="font-controls"><button aria-label="अक्षर छोटे करें" onclick="changeSize(-1)" type="button">अ−</button><button aria-label="अक्षर बड़े करें" onclick="changeSize(1)" type="button">अ+</button></div>
 </div>
-<div class="contents-overlay" id="contentsOverlay" hidden>
+<div class="contents-overlay" id="contentsOverlay" aria-hidden="true" style="display:none" hidden>
   <button class="contents-backdrop" id="contentsBackdrop" type="button" aria-label="विषय-सूची बंद करें"></button>
   <section class="contents-panel" role="dialog" aria-modal="true" aria-labelledby="contentsTitle">
     <div class="contents-head"><h2 id="contentsTitle">विषय-सूची</h2><button class="contents-close" id="contentsClose" type="button">बंद करें ×</button></div>
@@ -464,16 +464,23 @@ function changeSize(delta) {
 function closeContents() {
   if (!contentsOverlay) return;
   contentsOverlay.hidden = true;
+  contentsOverlay.style.display = 'none';
+  contentsOverlay.setAttribute('aria-hidden', 'true');
   document.body.classList.remove('contents-open');
+  document.getElementById('contentsOpen')?.setAttribute('aria-expanded', 'false');
   document.getElementById('contentsOpen')?.focus();
 }
 function openContents() {
   if (!contentsOverlay) return;
+  if (!contentsList || !contentsList.children.length) buildContents();
   contentsOverlay.hidden = false;
+  contentsOverlay.style.display = 'flex';
+  contentsOverlay.setAttribute('aria-hidden', 'false');
   document.body.classList.add('contents-open');
+  document.getElementById('contentsOpen')?.setAttribute('aria-expanded', 'true');
   document.getElementById('contentsClose')?.focus();
 }
-document.getElementById('contentsOpen')?.addEventListener('click', openContents);
+window.openContents = openContents;
 document.getElementById('contentsClose')?.addEventListener('click', closeContents);
 document.getElementById('contentsBackdrop')?.addEventListener('click', closeContents);
 document.getElementById('prevChapterBottom')?.addEventListener('click', previousPage);
