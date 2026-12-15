@@ -6,6 +6,7 @@ The site is deployed with GitHub Pages via the workflow in `.github/workflows/pa
 
 - Entry point: `index.html`
 - Reading: online, responsive layout
+- Part openings: six original, illustrated WebP artworks (no stock photographs)
 - Contributions: voluntary UPI QR section at the end of the reader
 
 This public repository contains the website source. Online presentation does not prevent screenshots or copying of text.
