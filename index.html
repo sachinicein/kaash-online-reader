@@ -43,6 +43,7 @@
  .chapter-page,.chapter-page[hidden]{display:block!important;break-before:page;page-break-before:always;min-height:0;border:0}
 }
 
+.preface-page.dismissed{display:none}
 .preface-page{min-height:100svh;box-sizing:border-box;display:flex;align-items:center;justify-content:center;padding:38px 22px;background:#f3eee6}
 .preface-card{width:min(100%,760px);min-height:min(760px,calc(100svh - 76px));box-sizing:border-box;padding:clamp(32px,6vw,76px) clamp(24px,7vw,78px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border:1px solid #d8cbbb;background:linear-gradient(145deg,#fbf8f2,#f1e8dc);box-shadow:0 12px 34px rgba(57,40,25,.07)}
 .preface-bookmark{font:italic 20px/1.4 Georgia,serif;color:var(--accent);letter-spacing:.04em}
@@ -150,6 +151,7 @@ document.querySelector('.cover-continue')?.addEventListener('click',event=>{
   document.getElementById('preface-page')?.scrollIntoView({behavior:'smooth',block:'start'});
 });
 document.getElementById('preface-continue')?.addEventListener('click',()=>{
+  document.getElementById('preface-page')?.classList.add('dismissed');
   showPage(0,false,false);
   document.querySelector('.layout')?.scrollIntoView({behavior:'smooth',block:'start'});
 });
