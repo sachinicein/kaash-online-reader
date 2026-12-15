@@ -216,7 +216,7 @@ body.contents-open{overflow:hidden}
       <p>इस किताब के कुछ पन्ने मेरे हैं। कुछ शायद आपके भी हो जाएँ।</p>
     </div>
     <div class="preface-signature">— सचिन कुमार गुप्ता</div>
-    <button class="preface-continue" id="preface-continue" type="button">विषय-सूची और पढ़ना शुरू करें <span aria-hidden="true">→</span></button>
+    <button class="preface-continue" id="preface-continue" type="button" onclick="window.startKaashReader && window.startKaashReader()">विषय-सूची और पढ़ना शुरू करें <span aria-hidden="true">→</span></button>
   </div>
 </section>
 <header><div class="eyebrow">एक किताब · कुछ पुरानी यादें</div><h1>काश…</h1><div class="subtitle">उन बातों की विरासत,<br/>जो कभी लिखी नहीं गई</div><div class="author">सचिन कुमार गुप्ता</div></header><div class="layout"><nav class="nav"><strong>विषय-सूची</strong><a href="#part-1">भाग १ · जब दुनिया छोटी थी</a><a href="#part-2">भाग २ · जिन्होंने हमें बनाया</a><a href="#part-3">भाग ३ · जिन रास्तों पर हम चले</a><a href="#part-4">भाग ४ · जब ज़िंदगी ने पढ़ाया</a><a href="#part-5">भाग ५ · जो अब समझ आता है</a><a href="#part-6">भाग ६ · विरासत</a></nav><main><div class="toolbar" id="readerToolbar">
@@ -452,6 +452,7 @@ function startReader(targetNode, targetColumn) {
     rebuildReaderEntries(targetNode || readerNodes[0], targetColumn || 0);
   });
 }
+window.startKaashReader = () => startReader(readerNodes[0], 0);
 function changeSize(delta) {
   base = Math.max(15, Math.min(25, base + delta));
   document.documentElement.style.setProperty('--reader-font-size', base + 'px');
@@ -490,7 +491,7 @@ document.querySelector('.cover-continue')?.addEventListener('click', event => {
   event.preventDefault();
   prefacePage?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 });
-document.getElementById('preface-continue')?.addEventListener('click', () => startReader(readerNodes[0], 0));
+
 
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && contentsOverlay && !contentsOverlay.hidden) {
