@@ -139,9 +139,10 @@ body.reader-mode .font-controls button{font:13px/1.5 sans-serif;border:1px solid
 .font-controls{display:flex;gap:6px}
 body.reader-mode .font-controls button{padding:8px 10px}
 body.reader-mode .chapter-page,
-body.reader-mode .endnote{position:fixed;z-index:2;top:76px;bottom:82px;left:50%;transform:translateX(-50%);width:min(calc(100vw - 40px),740px);height:auto;min-height:0;max-height:none;box-sizing:border-box;margin:0;padding:12px 12px 18px;border:0;background:transparent;overflow-x:auto;overflow-y:hidden;column-width:100%;column-gap:38px;column-fill:auto;scroll-behavior:smooth;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+body.reader-mode .endnote{position:fixed;z-index:2;top:76px;bottom:82px;left:50%;transform:translateX(-50%);width:min(calc(100vw - 40px),740px);height:auto;min-height:0;max-height:none;box-sizing:border-box;margin:0;padding:12px 12px 18px;border:0;background:transparent;overflow-x:auto;overflow-y:hidden;column-width:var(--reader-column-width,700px);column-gap:38px;column-fill:auto;scroll-behavior:smooth;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 body.reader-mode .chapter-page::-webkit-scrollbar,
 body.reader-mode .endnote::-webkit-scrollbar{display:none}
+body.reader-mode .chapter-page[hidden],body.reader-mode .part-divider[hidden],body.reader-mode .endnote[hidden]{display:none!important}
 body.reader-mode .chapter-page{display:block}
 body.reader-mode .chapter-page h2{margin:0 0 20px;padding-bottom:12px;break-after:avoid-column}
 body.reader-mode .chapter-page p,
@@ -181,7 +182,7 @@ body.contents-open{overflow:hidden}
  body.reader-mode #readerToolbar{height:62px;padding:7px 12px;gap:7px}
  body.reader-mode .contents-open,body.reader-mode .font-controls button{padding:7px 9px;font-size:12px}
  .reader-progress-labels{font-size:11px}
- body.reader-mode .chapter-page,body.reader-mode .endnote{top:70px;bottom:72px;width:calc(100vw - 24px);padding:8px 8px 14px;column-gap:25px}
+ body.reader-mode .chapter-page,body.reader-mode .endnote{top:70px;bottom:72px;width:calc(100vw - 24px);padding:8px 8px 14px;column-width:var(--reader-column-width,320px);column-gap:25px}
  body.reader-mode .chapter-page p,body.reader-mode .endnote p{font-size:var(--reader-font-size,17px);line-height:1.85;margin-bottom:14px}
  body.reader-mode .part-divider{top:70px;bottom:72px;width:calc(100vw - 24px);padding:4px 0}
  body.reader-mode .part-divider-inner{padding:16px 16px}
@@ -255,7 +256,8 @@ function columnMetrics(node) {
   const css = window.getComputedStyle(node);
   const gap = parseFloat(css.columnGap) || 0;
   const contentWidth = Math.max(1, node.clientWidth - (parseFloat(css.paddingLeft) || 0) - (parseFloat(css.paddingRight) || 0));
-  return { width: contentWidth, gap, step: contentWidth + gap };
+  const width = parseFloat(css.columnWidth) || contentWidth;
+  return { width, gap, step: width + gap };
 }
 function countColumns(node) {
   if (node.classList.contains('part-divider')) return 1;
@@ -350,6 +352,14 @@ function rebuildReaderEntries(keepNode, keepColumn) {
     node.style.display = node.classList.contains('part-divider') ? 'flex' : 'block';
     node.style.visibility = 'hidden';
     node.scrollLeft = 0;
+  });
+  void document.body.offsetHeight;
+  readerNodes.forEach(node => {
+    if (!node.classList.contains('part-divider')) {
+      const css = window.getComputedStyle(node);
+      const contentWidth = Math.max(1, node.clientWidth - (parseFloat(css.paddingLeft) || 0) - (parseFloat(css.paddingRight) || 0));
+      node.style.setProperty('--reader-column-width', contentWidth + 'px');
+    }
   });
   void document.body.offsetHeight;
 
