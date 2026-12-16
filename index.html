@@ -546,5 +546,22 @@ if (initialHash) {
   }) || null;
   if (targetNode) startReader(targetNode, 0);
 }
+window.addEventListener('hashchange', () => {
+  let nextHash = '';
+  try { nextHash = decodeURIComponent(location.hash.slice(1)); } catch (_) { nextHash = ''; }
+  if (!nextHash) return;
+  const targetNode = readerNodes.find(node => {
+    if (node.classList.contains('part-divider')) return nextHash === 'part-' + (Number(node.dataset.partIndex) + 1);
+    if (node.classList.contains('chapter-page')) return node.querySelector('h2')?.id === nextHash;
+    return nextHash === 'endnote' && node === endnoteNode;
+  }) || null;
+  if (targetNode) {
+    if (!readerStarted) startReader(targetNode, 0);
+    else {
+      const target = entryFor(targetNode, 0);
+      if (target >= 0) renderReaderStep(target, true);
+    }
+  }
+});
 </script>
 </body></html>
