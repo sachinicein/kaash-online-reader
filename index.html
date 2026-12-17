@@ -218,8 +218,8 @@ body.reader-mode #readerPageStage .reader-page-content .part-divider-inner{min-h
 body.reader-mode #readerPageStage .reader-page-content .part-divider-art{height:min(25vh,190px)}
 body.reader-mode #readerPageStage .reader-page-content .endnote{display:block!important;position:static!important;transform:none!important;width:100%!important;height:auto!important;max-height:100%;overflow:hidden;margin:0;padding:8px 0;text-align:left}
 body.reader-mode .layout main>.part{display:none!important}
-body.reader-mode #readerToolbar{z-index:30}
-body.reader-mode .chapter-pager{z-index:30}
+body.reader-mode #readerToolbar{display:flex!important;z-index:30}
+body.reader-mode .chapter-pager{display:flex!important;z-index:30}
 @media(max-width:760px){
  body.reader-mode #readerPageStage{top:68px;bottom:70px;width:100%;padding:0 18px}
  body.reader-mode #readerPageStage .reader-page-content{padding:5px 2px 8px;line-height:1.82}
@@ -418,7 +418,10 @@ function buildContents() {
   if(!contents)return;
   contents.replaceChildren(); contentsTargets=[];
   let section=null;
+  const seenNodes=new Set();
   pages.forEach((p,index)=>{
+    if(!p.node || seenNodes.has(p.node)) return;
+    seenNodes.add(p.node);
     const isPart=p.node?.classList.contains('part-divider');
     const isChapter=p.node?.classList.contains('chapter-page');
     if(isPart){section=document.createElement('div');section.className='contents-section';contents.appendChild(section);}
