@@ -288,6 +288,7 @@ function pageElement() {
   const inner = document.createElement('div');
   inner.className = 'reader-page-content';
   page.appendChild(inner);
+  page.style.cssText = 'display:block;position:absolute;visibility:hidden;inset:0;width:100%;height:100%';
   stage.appendChild(page);
   pages.push({element:page, inner, title:'काश…', node:null});
   return pages[pages.length - 1];
@@ -379,6 +380,9 @@ function buildPages() {
     }
   });
   if (!pages.length) newPage('काश…',null);
+  // Pages are temporarily laid out off-screen so their real height can be measured.
+  // Remove the measuring styles before showing the selected page.
+  pages.forEach(p => p.element.removeAttribute('style'));
   render(0);
   buildContents();
 }
